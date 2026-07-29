@@ -9,6 +9,11 @@ app = Flask(__name__)
 app.secret_key = "podcast-ia-local"
 
 
+@app.context_processor
+def inyectar_config():
+    return {"app_config": lib.cargar_config()}
+
+
 @app.route("/")
 def inicio():
     return render_template("index.html", episodios=lib.listar_episodios())
@@ -19,6 +24,8 @@ def config():
     cfg = lib.cargar_config()
     if request.method == "POST":
         temas_texto = request.form.get("temas", "")
+        cfg["nombre_podcast"] = request.form.get("nombre_podcast", "").strip()
+        cfg["descripcion"] = request.form.get("descripcion", "").strip()
         cfg["temas"] = [t.strip() for t in temas_texto.splitlines() if t.strip()]
         cfg["voz_tts"] = request.form.get("voz_tts", "es-MX-JorgeNeural").strip()
         try:

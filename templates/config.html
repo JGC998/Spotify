@@ -3,7 +3,19 @@
 {% block content %}
   <h1>Configuración</h1>
 
+  <section class="card">
+    <h2>Portada</h2>
+    <img src="{{ url_for('static', filename='portada.png') }}" alt="Portada del podcast" style="max-width: 220px; border-radius: 8px; display: block;">
+    <p class="hint">Archivo en <code>static/portada.png</code> (3000x3000). Reemplázalo por otro PNG/JPG con el mismo nombre si quieres cambiarla.</p>
+  </section>
+
   <form method="post">
+    <label for="nombre_podcast">Nombre del podcast</label>
+    <input id="nombre_podcast" name="nombre_podcast" value="{{ config.nombre_podcast }}">
+
+    <label for="descripcion">Descripción (para RSS / plataformas de podcast)</label>
+    <textarea id="descripcion" name="descripcion" rows="4">{{ config.descripcion }}</textarea>
+
     <label for="temas">Temas sugeridos (uno por linea)</label>
     <textarea id="temas" name="temas" rows="8">{{ config.temas | join("\n") }}</textarea>
     <p class="hint">Aparecen como sugerencias al crear un episodio nuevo, no se eligen automaticamente.</p>

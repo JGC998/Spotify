@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Podcast IA{% endblock %}</title>
+  <title>{% block title %}{{ app_config.nombre_podcast or "Podcast IA" }}{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ url_for('inicio') }}">🎙️ Podcast IA</a>
+    <a class="brand" href="{{ url_for('inicio') }}">🎙️ {{ app_config.nombre_podcast or "Podcast IA" }}</a>
     <nav>
       <a href="{{ url_for('inicio') }}">Episodios</a>
       <a href="{{ url_for('nuevo_episodio') }}">+ Nuevo episodio</a>
