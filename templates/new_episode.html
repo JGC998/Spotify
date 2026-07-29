@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Nuevo episodio · Podcast IA{% endblock %}
+{% block content %}
+  <h1>Nuevo episodio</h1>
+  <p class="hint">Escribe o pega aqui el guion (por ejemplo, el que te haya generado Claude en el chat).</p>
+
+  <form method="post">
+    <label for="tema">Tema / titulo del episodio</label>
+    <input list="temas-sugeridos" id="tema" name="tema" value="{{ tema }}" required
+           placeholder="Ej: Historia del cafe en Colombia">
+    <datalist id="temas-sugeridos">
+      {% for t in temas %}
+        <option value="{{ t }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <label for="guion">Guion</label>
+    <textarea id="guion" name="guion" rows="18" required
+              placeholder="Pega aqui el guion completo...">{{ guion }}</textarea>
+
+    <button class="btn" type="submit">Crear episodio</button>
+  </form>
+{% endblock %}

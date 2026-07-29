@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ nombre }} · Podcast IA{% endblock %}
+{% block content %}
+  <div class="header-row">
+    <h1>{{ nombre }}</h1>
+    <form method="post" action="{{ url_for('eliminar_episodio', nombre=nombre) }}"
+          onsubmit="return confirm('¿Eliminar este episodio y todos sus archivos?');">
+      <button class="btn btn-danger" type="submit">Eliminar episodio</button>
+    </form>
+  </div>
+
+  <section class="card">
+    <h2>1. Guion</h2>
+    <form method="post" action="{{ url_for('guardar_guion', nombre=nombre) }}">
+      <textarea name="guion" rows="16">{{ guion }}</textarea>
+      <button class="btn" type="submit">Guardar guion</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. Narración (edge-tts)</h2>
+    {% if tiene_narracion %}
+      <audio controls src="{{ url_for('descargar_archivo', nombre=nombre, archivo='narracion.mp3') }}"></audio>
+    {% else %}
+      <p class="hint">Aun no se ha generado la narración.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('generar_audio', nombre=nombre) }}">
+      <button class="btn" type="submit">{{ "Regenerar narración" if tiene_narracion else "Generar narración" }}</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>3. Episodio final (normalizado con ffmpeg)</h2>
+    {% if tiene_final %}
+      <audio controls src="{{ url_for('descargar_archivo', nombre=nombre, archivo='episodio_final.mp3') }}"></audio>
+      <p><a class="btn-link" href="{{ url_for('descargar_archivo', nombre=nombre, archivo='episodio_final.mp3') }}" download>Descargar episodio_final.mp3</a></p>
+    {% else %}
+      <p class="hint">Aun no se ha generado el episodio final.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('postprocesar', nombre=nombre) }}">
+      <button class="btn" type="submit" {{ "disabled" if not tiene_narracion else "" }}>Normalizar y exportar</button>
+    </form>
+  </section>
+
+  <p class="hint">Cuando tengas <code>episodio_final.mp3</code>, subelo manualmente a Spotify for Podcasters (no tiene API publica de subida).</p>
+{% endblock %}

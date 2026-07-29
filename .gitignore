@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Audio generado (pesado, no versionar)
+episodes/*/narracion.mp3
+episodes/*/episodio_final.mp3

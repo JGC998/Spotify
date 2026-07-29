@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Configuración · Podcast IA{% endblock %}
+{% block content %}
+  <h1>Configuración</h1>
+
+  <form method="post">
+    <label for="temas">Temas sugeridos (uno por linea)</label>
+    <textarea id="temas" name="temas" rows="8">{{ config.temas | join("\n") }}</textarea>
+    <p class="hint">Aparecen como sugerencias al crear un episodio nuevo, no se eligen automaticamente.</p>
+
+    <label for="voz_tts">Voz TTS (edge-tts)</label>
+    <input list="voces" id="voz_tts" name="voz_tts" value="{{ config.voz_tts }}">
+    <datalist id="voces">
+      {% for v in voces %}
+        <option value="{{ v }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <label for="duracion_objetivo_minutos">Duración objetivo (minutos, referencia)</label>
+    <input type="number" id="duracion_objetivo_minutos" name="duracion_objetivo_minutos"
+           value="{{ config.duracion_objetivo_minutos }}" min="1" max="60">
+
+    <button class="btn" type="submit">Guardar configuración</button>
+  </form>
+{% endblock %}

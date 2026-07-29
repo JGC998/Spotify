@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Podcast IA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('inicio') }}">🎙️ Podcast IA</a>
+    <nav>
+      <a href="{{ url_for('inicio') }}">Episodios</a>
+      <a href="{{ url_for('nuevo_episodio') }}">+ Nuevo episodio</a>
+      <a href="{{ url_for('config') }}">Configuración</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+          <div class="flash flash-{{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

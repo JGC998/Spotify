@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Episodios · Podcast IA{% endblock %}
+{% block content %}
+  <div class="header-row">
+    <h1>Episodios</h1>
+    <a class="btn" href="{{ url_for('nuevo_episodio') }}">+ Nuevo episodio</a>
+  </div>
+
+  {% if not episodios %}
+    <p class="empty">Todavia no hay episodios. Crea el primero.</p>
+  {% else %}
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Episodio</th>
+          <th>Guion</th>
+          <th>Narración</th>
+          <th>Final</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ep in episodios %}
+          <tr>
+            <td><a href="{{ url_for('ver_episodio', nombre=ep.nombre) }}">{{ ep.nombre }}</a></td>
+            <td>{{ "✅" if ep.tiene_guion else "—" }}</td>
+            <td>{{ "✅" if ep.tiene_narracion else "—" }}</td>
+            <td>{{ "✅" if ep.tiene_final else "—" }}</td>
+            <td><a class="btn-link" href="{{ url_for('ver_episodio', nombre=ep.nombre) }}">Abrir</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

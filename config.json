@@ -1,0 +1,9 @@
+{
+  "temas": [
+    "Reemplaza esto con tu primer tema de episodio",
+    "Reemplaza esto con tu segundo tema de episodio",
+    "Reemplaza esto con tu tercer tema de episodio"
+  ],
+  "voz_tts": "es-MX-JorgeNeural",
+  "duracion_objetivo_minutos": 6
+}
