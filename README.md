@@ -15,11 +15,15 @@ pip install -r requirements.txt
 
 ## Uso
 
+Doble clic en `start.bat` (Windows): abre el servidor y el navegador automáticamente en `http://127.0.0.1:5000`.
+
+También puedes arrancarlo a mano:
+
 ```bash
-python app.py
+py app.py
 ```
 
-Abre `http://127.0.0.1:5000` en el navegador. Desde ahí puedes:
+y abrir `http://127.0.0.1:5000` en el navegador. Desde ahí puedes:
 
 - Crear un episodio nuevo (tema + guion).
 - Generar la narración con la voz configurada.
